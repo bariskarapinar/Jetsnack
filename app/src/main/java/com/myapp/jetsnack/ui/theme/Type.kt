@@ -6,6 +6,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/**
+ * Custom Material 3 typography definitions used across Jetsnack.
+ *
+ * Configures display, headline, title, body, and label text styles with custom font weights,
+ * line heights, and letter spacing values.
+ */
 val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = FontFamily.SansSerif,
@@ -95,3 +101,4 @@ val Typography = Typography(
         letterSpacing = 1.sp,
     ),
 )
+
