@@ -65,6 +65,19 @@ import com.myapp.jetsnack.ui.snackdetail.nonSpatialExpressiveSpring
 import com.myapp.jetsnack.ui.snackdetail.spatialExpressiveSpring
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Extension method for [NavGraphBuilder] to register a composable route while automatically providing
+ * [LocalNavAnimatedVisibilityScope] to child scopes for animated transitions.
+ *
+ * @param route Path route string.
+ * @param arguments List of navigation arguments.
+ * @param deepLinks List of supported deep links.
+ * @param enterTransition Custom enter animation spec.
+ * @param exitTransition Custom exit animation spec.
+ * @param popEnterTransition Custom pop enter animation spec.
+ * @param popExitTransition Custom pop exit animation spec.
+ * @param content Composable page layout builder.
+ */
 fun NavGraphBuilder.composableWithCompositionLocal(
     route: String,
     arguments: List<NamedNavArgument> = emptyList(),
@@ -100,6 +113,12 @@ fun NavGraphBuilder.composableWithCompositionLocal(
     }
 }
 
+/**
+ * Adds the nested home navigation graph containing Feed, Search, Cart, and Profile screens.
+ *
+ * @param onSnackSelected Lambda triggered when selecting a snack item card.
+ * @param modifier Optional layout modifier.
+ */
 fun NavGraphBuilder.addHomeGraph(onSnackSelected: (Long, String, NavBackStackEntry) -> Unit, modifier: Modifier = Modifier) {
     composableWithCompositionLocal(HomeSections.FEED.route) { from ->
         Feed(
@@ -129,13 +148,34 @@ fun NavGraphBuilder.addHomeGraph(onSnackSelected: (Long, String, NavBackStackEnt
     }
 }
 
+/**
+ * Bottom navigation tab section definitions with titles, icons, and navigation routes.
+ */
 enum class HomeSections(val title: String, val icon: ImageVector, val route: String) {
+    /** Feed tab section displaying snack collections. */
     FEED("Feed", Icons.Filled.Home, "home/feed"),
+    
+    /** Search tab section for exploring items and categories. */
     SEARCH("Search", Icons.Filled.Search, "home/search"),
+    
+    /** Cart tab section displaying added items and checkout summary. */
     CART("Cart", Icons.Filled.ShoppingCart, "home/cart"),
+    
+    /** Profile tab section displaying user account info. */
     PROFILE("Profile", Icons.Filled.AccountCircle, "home/profile"),
 }
 
+/**
+ * Custom animated bottom navigation bar component supporting spring-based indicator slide transitions
+ * and expand/collapse label animation progress.
+ *
+ * @param tabs Array of available [HomeSections] tabs.
+ * @param currentRoute Current active route path string.
+ * @param navigateToRoute Callback invoked when selecting a tab item.
+ * @param modifier Layout modifier.
+ * @param color Surface container color.
+ * @param contentColor Icon/label tint color.
+ */
 @Composable
 fun JetsnackBottomBar(
     tabs: Array<HomeSections>,
@@ -201,6 +241,7 @@ fun JetsnackBottomBar(
     }
 }
 
+/** Custom measure layout placing tab items and animating the pill background indicator position. */
 @Composable
 private fun JetsnackBottomNavLayout(
     selectedIndex: Int,
@@ -273,6 +314,7 @@ private fun JetsnackBottomNavLayout(
     }
 }
 
+/** Individual selectable bottom navigation tab item wrapper. */
 @Composable
 fun JetsnackBottomNavigationItem(
     icon: @Composable BoxScope.() -> Unit,
@@ -297,6 +339,7 @@ fun JetsnackBottomNavigationItem(
     )
 }
 
+/** Custom layout positioning tab icon and label according to animation expansion fraction. */
 @Composable
 private fun JetsnackBottomNavItemLayout(
     icon: @Composable BoxScope.() -> Unit,
@@ -341,6 +384,7 @@ private fun JetsnackBottomNavItemLayout(
     }
 }
 
+/** MeasureScope helper positioning text and icon elements during tab selection expand/collapse transitions. */
 private fun MeasureScope.placeTextAndIcon(
     textPlaceable: Placeable,
     iconPlaceable: Placeable,
@@ -363,6 +407,7 @@ private fun MeasureScope.placeTextAndIcon(
     }
 }
 
+/** Visual pill indicator outlining active bottom tab choice. */
 @Composable
 private fun JetsnackBottomNavIndicator(
     strokeWidth: Dp = 2.dp,
@@ -382,3 +427,4 @@ private val BottomNavHeight = 56.dp
 private val BottomNavLabelTransformOrigin = TransformOrigin(0f, 0.5f)
 private val BottomNavIndicatorShape = RoundedCornerShape(percent = 50)
 private val BottomNavigationItemPadding = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+
