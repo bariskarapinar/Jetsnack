@@ -2,6 +2,7 @@ package com.myapp.jetsnack.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
+/** Shadow palette color ramp (deep indigo/purple shades). */
 val Shadow11 = Color(0xff001787)
 val Shadow10 = Color(0xff00119e)
 val Shadow9 = Color(0xff0009b3)
@@ -15,6 +16,7 @@ val Shadow2 = Color(0xffc8bbfd)
 val Shadow1 = Color(0xffded6fe)
 val Shadow0 = Color(0xfff4f2ff)
 
+/** Ocean palette color ramp (blue/cyan gradient shades). */
 val Ocean11 = Color(0xff005687)
 val Ocean10 = Color(0xff006d9e)
 val Ocean9 = Color(0xff0087b3)
@@ -28,6 +30,7 @@ val Ocean2 = Color(0xffbbfdfd)
 val Ocean1 = Color(0xffd6fefe)
 val Ocean0 = Color(0xfff2ffff)
 
+/** Lavender palette color ramp (purple/violet shades). */
 val Lavender11 = Color(0xff170085)
 val Lavender10 = Color(0xff23009e)
 val Lavender9 = Color(0xff3300b3)
@@ -41,6 +44,7 @@ val Lavender2 = Color(0xffdebbfd)
 val Lavender1 = Color(0xffebd6fe)
 val Lavender0 = Color(0xfff9f2ff)
 
+/** Rose palette color ramp (pink/magenta accent shades). */
 val Rose11 = Color(0xff7f0054)
 val Rose10 = Color(0xff97005c)
 val Rose9 = Color(0xffaf0060)
@@ -54,6 +58,7 @@ val Rose2 = Color(0xfffdbbcf)
 val Rose1 = Color(0xfffed6e2)
 val Rose0 = Color(0xfffff2f6)
 
+/** Neutral palette color ramp (grayscale tones for text, backgrounds, borders, and overlays). */
 val Neutral8 = Color(0xff121212)
 val Neutral7 = Color(0xde000000)
 val Neutral6 = Color(0x99000000)
@@ -64,10 +69,13 @@ val Neutral2 = Color(0x61ffffff)
 val Neutral1 = Color(0xbdffffff)
 val Neutral0 = Color(0xffffffff)
 
+/** Functional semantic status colors (errors, success, grey fills). */
 val FunctionalRed = Color(0xffd00036)
 val FunctionalRedDark = Color(0xffea6d7e)
 val FunctionalGreen = Color(0xff52c41a)
 val FunctionalGrey = Color(0xfff6f6f6)
 val FunctionalDarkGrey = Color(0xff2e2e2e)
 
+/** Alpha opacity constant representing near-opaque background scrims. */
 const val AlphaNearOpaque = 0.95f
+
