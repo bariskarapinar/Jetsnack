@@ -27,6 +27,25 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Custom branded gradient button component for Jetsnack.
+ *
+ * Supports enabled/disabled gradient backgrounds, ripple touch indications, custom shapes,
+ * and text style configuration.
+ *
+ * @param onClick Callback triggered when the button is clicked.
+ * @param modifier Optional [Modifier] for adjusting button layout.
+ * @param enabled Controls whether the button is clickable and active.
+ * @param interactionSource Stream of interactions for this button (e.g. pressed state).
+ * @param shape Corner clipping shape of the button surface.
+ * @param border Optional outline border stroke.
+ * @param backgroundGradient Gradient color ramp used when the button is enabled.
+ * @param disabledBackgroundGradient Gradient color ramp used when the button is disabled.
+ * @param contentColor Text/icon color when enabled.
+ * @param disabledContentColor Text/icon color when disabled.
+ * @param contentPadding Padding applied around the button content layout.
+ * @param content Composable slot for inner button content (labels/icons).
+ */
 @Composable
 fun JetsnackButton(
     onClick: () -> Unit,
@@ -81,4 +100,6 @@ fun JetsnackButton(
     }
 }
 
+/** Default pill shape (50% rounded corners) applied to [JetsnackButton]. */
 private val ButtonShape = RoundedCornerShape(percent = 50)
+
