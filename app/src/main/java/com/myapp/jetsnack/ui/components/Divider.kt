@@ -8,6 +8,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Custom horizontal divider line component styled for Jetsnack theme standards.
+ *
+ * @param modifier Optional [Modifier] for adjusting the divider layout.
+ * @param color Color of the divider line (defaults to translucent uiBorder).
+ * @param thickness Stroke thickness of the divider line (defaults to 1.dp).
+ */
 @Composable
 fun JetsnackDivider(
     modifier: Modifier = Modifier,
@@ -21,4 +28,6 @@ fun JetsnackDivider(
     )
 }
 
+/** Opacity alpha factor applied to the default divider color (12%). */
 private const val DividerAlpha = 0.12f
+
