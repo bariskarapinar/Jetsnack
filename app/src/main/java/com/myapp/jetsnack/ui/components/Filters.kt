@@ -35,6 +35,14 @@ import androidx.compose.ui.unit.dp
 import com.myapp.jetsnack.model.Filter
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Horizontal filter bar composable displaying a filter button icon and a list of toggleable [FilterChip] items.
+ *
+ * @param filters List of available [Filter] data items.
+ * @param onShowFilters Callback invoked when tapping the filter list icon button.
+ * @param filterScreenVisible Boolean state indicating if full filter screen sheet is currently expanded.
+ * @param sharedTransitionScope [SharedTransitionScope] context for coordinating shared bounds transitions.
+ */
 @Composable
 fun FilterBar(
     filters: List<Filter>,
@@ -50,6 +58,7 @@ fun FilterBar(
             modifier = Modifier.heightIn(min = 56.dp),
         ) {
             item {
+                // Filter icon button with shared bounds transition visibility logic
                 AnimatedVisibility(visible = !filterScreenVisible) {
                     IconButton(
                         onClick = onShowFilters,
@@ -79,6 +88,15 @@ fun FilterBar(
     }
 }
 
+/**
+ * Toggleable filter chip component representing an individual filter option.
+ *
+ * Dynamically animates background color, border visibility, and text color on state changes.
+ *
+ * @param filter The [Filter] model object containing label text and enabled state flow.
+ * @param modifier Optional [Modifier] for layout adjustments.
+ * @param shape Corner clip shape of the surface (defaults to small shape).
+ */
 @Composable
 fun FilterChip(
     filter: Filter,
@@ -86,15 +104,21 @@ fun FilterChip(
     shape: Shape = MaterialTheme.shapes.small
 ) {
     val (selected, setSelected) = filter.enabled
+    
+    // Animate background color between unselected background and secondary brand accent
     val backgroundColor by animateColorAsState(
         if (selected) JetsnackTheme.colors.brandSecondary else JetsnackTheme.colors.uiBackground,
         label = "background color",
     )
+    
+    // Gradient border displayed only when chip is not selected
     val border = Modifier.fadeInDiagonalGradientBorder(
         showBorder = !selected,
         colors = JetsnackTheme.colors.interactiveSecondary,
         shape = shape,
     )
+    
+    // Animate text color based on selection state
     val textColor by animateColorAsState(
         if (selected) Color.Black else JetsnackTheme.colors.textSecondary,
         label = "text color",
@@ -109,6 +133,8 @@ fun FilterChip(
     ) {
         val interactionSource = remember { MutableInteractionSource() }
         val pressed by interactionSource.collectIsPressedAsState()
+        
+        // Show offset gradient background when chip is actively pressed
         val backgroundPressed = if (pressed) {
             Modifier.offsetGradientBackground(
                 JetsnackTheme.colors.interactiveSecondary,
@@ -141,3 +167,4 @@ fun FilterChip(
         }
     }
 }
+
