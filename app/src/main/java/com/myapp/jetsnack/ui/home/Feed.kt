@@ -32,6 +32,12 @@ import com.myapp.jetsnack.ui.components.JetsnackDivider
 import com.myapp.jetsnack.ui.components.JetsnackSurface
 import com.myapp.jetsnack.ui.components.SnackCollection
 
+/**
+ * Main feed screen composable fetching snack collections and filters from [SnackRepo].
+ *
+ * @param onSnackClick Callback invoked when user selects a snack card item.
+ * @param modifier Optional layout modifier.
+ */
 @Composable
 fun Feed(
     onSnackClick: (Long, String) -> Unit,
@@ -47,6 +53,9 @@ fun Feed(
     )
 }
 
+/**
+ * Stateful feed implementation layout binding top destination bar, filter sheet, and scrollable collections.
+ */
 @Composable
 private fun Feed(
     snackCollections: List<SnackCollection>,
@@ -66,7 +75,10 @@ private fun Feed(
                     sharedTransitionScope = this@SharedTransitionLayout,
                     onSnackClick = onSnackClick,
                 )
+                // Fixed top app bar displaying destination address
                 DestinationBar()
+                
+                // Animated filter sheet modal overlay
                 AnimatedVisibility(
                     filtersVisible,
                     enter = fadeIn(),
@@ -84,6 +96,9 @@ private fun Feed(
     }
 }
 
+/**
+ * Lazy column rendering status bar inset spacing, horizontal filter bar, and divided snack collections.
+ */
 @Composable
 private fun SnackCollectionList(
     snackCollections: List<SnackCollection>,
@@ -120,3 +135,4 @@ private fun SnackCollectionList(
         }
     }
 }
+
