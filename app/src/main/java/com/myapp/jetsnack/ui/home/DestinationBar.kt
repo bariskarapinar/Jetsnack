@@ -29,6 +29,11 @@ import com.myapp.jetsnack.ui.snackdetail.spatialExpressiveSpring
 import com.myapp.jetsnack.ui.theme.AlphaNearOpaque
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Top app bar displaying the user's current delivery address destination with animated entry/exit spring transitions.
+ *
+ * @param modifier Optional layout modifier.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DestinationBar(modifier: Modifier = Modifier) {
@@ -82,3 +87,4 @@ fun DestinationBar(modifier: Modifier = Modifier) {
         }
     }
 }
+
