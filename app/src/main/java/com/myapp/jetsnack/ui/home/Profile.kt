@@ -19,6 +19,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Placeholder user profile screen component displaying work-in-progress status illustration and messages.
+ *
+ * @param modifier Optional layout modifier.
+ */
 @Composable
 fun Profile(modifier: Modifier = Modifier) {
     Column(
@@ -50,3 +55,4 @@ fun Profile(modifier: Modifier = Modifier) {
         )
     }
 }
+
