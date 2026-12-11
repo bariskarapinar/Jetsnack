@@ -17,7 +17,18 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 /**
- * Wrap Material [androidx.compose.material3.Scaffold] and set [JetsnackTheme] colors.
+ * Custom application scaffold component wrapping [Scaffold] and enforcing [JetsnackTheme] color standards.
+ *
+ * @param modifier Optional [Modifier] for scaffold layout adjustments.
+ * @param snackBarHostState [SnackbarHostState] instance for managing snackbars.
+ * @param topBar Composable top app bar slot.
+ * @param bottomBar Composable bottom navigation bar slot.
+ * @param snackbarHost Composable slot for the snackbar host container.
+ * @param floatingActionButton Composable floating action button slot.
+ * @param floatingActionButtonPosition FAB alignment position on screen.
+ * @param backgroundColor Surface background color (defaults to uiBackground).
+ * @param contentColor Text/icon content color (defaults to textSecondary).
+ * @param content Main layout body content receiving inner scaffold [PaddingValues].
  */
 @Composable
 fun JetsnackScaffold(
@@ -46,7 +57,12 @@ fun JetsnackScaffold(
 }
 
 /**
- * Remember and creates an instance of [JetsnackScaffoldState]
+ * Remembers and creates an instance of [JetsnackScaffoldState] bound to [SnackbarManager].
+ *
+ * @param snackBarHostState The underlying [SnackbarHostState].
+ * @param snackbarManager Singleton manager dispatching message events.
+ * @param coroutineScope Scope for launching flow collection tasks.
+ * @return A remembered [JetsnackScaffoldState].
  */
 @Composable
 fun rememberJetsnackScaffoldState(
@@ -58,7 +74,11 @@ fun rememberJetsnackScaffoldState(
 }
 
 /**
- * Responsible for holding [ScaffoldState], handles the logic of showing snackbar messages
+ * State holder for scaffold interactions, automatically observing pending messages from [SnackbarManager].
+ *
+ * @property snackBarHostState Wrapped Material [SnackbarHostState].
+ * @param snackbarManager Message stream source.
+ * @param coroutineScope Scope executing message collection.
  */
 @Stable
 class JetsnackScaffoldState(
@@ -66,7 +86,7 @@ class JetsnackScaffoldState(
     private val snackbarManager: SnackbarManager,
     coroutineScope: CoroutineScope,
 ) {
-    // Process snackbars coming from SnackbarManager
+    // Process incoming snackbar messages from SnackbarManager
     init {
         coroutineScope.launch {
             snackbarManager.messages.collect { currentMessages ->
@@ -74,14 +94,14 @@ class JetsnackScaffoldState(
                     val message = currentMessages[0]
                     val text = message.message
 
-                    // Notify the SnackbarManager so it can remove the current message from the list
+                    // Notify the SnackbarManager so it can remove the current message from the queue
                     snackbarManager.setMessageShown(message.id)
 
-                    // Display the snackbar on the screen. `showSnackbar` is a function
-                    // that suspends until the snackbar disappears from the screen
+                    // Display the snackbar on screen; showSnackbar suspends until dismissed
                     snackBarHostState.showSnackbar(text)
                 }
             }
         }
     }
 }
+
