@@ -52,6 +52,15 @@ import com.myapp.jetsnack.model.SnackRepo
 import com.myapp.jetsnack.ui.components.FilterChip
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Filter modal overlay screen composable displaying sort options, price categories, calorie sliders, and lifestyle filters.
+ *
+ * Transits shared bounds from the filter button in [com.myapp.jetsnack.ui.components.FilterBar].
+ *
+ * @param sharedTransitionScope [SharedTransitionScope] context for bounds animations.
+ * @param animatedVisibilityScope [AnimatedVisibilityScope] context for enter/exit visibility.
+ * @param onDismiss Callback invoked to close the filter screen sheet.
+ */
 @Composable
 fun FilterScreen(
     sharedTransitionScope: SharedTransitionScope,
@@ -76,6 +85,7 @@ fun FilterScreen(
         val categoryFilters = remember { SnackRepo.getCategoryFilters() }
         val lifeStyleFilters = remember { SnackRepo.getLifeStyleFilters() }
 
+        // Semi-transparent dim background scrim dismiss listener
         Spacer(
             modifier = Modifier
                 .fillMaxSize()
@@ -175,6 +185,7 @@ fun FilterScreen(
     }
 }
 
+/** Section displaying a flow row of category/lifestyle/price [FilterChip] items. */
 @Composable
 fun FilterChipSection(title: String, filters: List<Filter>) {
     FilterTitle(text = title)
@@ -193,6 +204,7 @@ fun FilterChipSection(title: String, filters: List<Filter>) {
     }
 }
 
+/** Section displaying sort filter radio selection options. */
 @Composable
 fun SortFiltersSection(sortState: String, onFilterChange: (Filter) -> Unit) {
     FilterTitle(text = "Sort")
@@ -204,6 +216,7 @@ fun SortFiltersSection(sortState: String, onFilterChange: (Filter) -> Unit) {
     }
 }
 
+/** List mapping of available sort options. */
 @Composable
 fun SortFilters(
     sortFilters: List<Filter> = SnackRepo.getSortFilters(),
@@ -219,6 +232,7 @@ fun SortFilters(
     }
 }
 
+/** Slider control composable for setting maximum calorie limit per serving. */
 @Composable
 fun MaxCalories(sliderPosition: Float, onValueChanged: (Float) -> Unit) {
     FlowRow {
@@ -245,6 +259,7 @@ fun MaxCalories(sliderPosition: Float, onValueChanged: (Float) -> Unit) {
     )
 }
 
+/** Sub-section title label styling. */
 @Composable
 fun FilterTitle(text: String) {
     Text(
@@ -255,6 +270,7 @@ fun FilterTitle(text: String) {
     )
 }
 
+/** Individual selectable sort option entry with checkmark icon feedback. */
 @Composable
 fun SortOption(
     text: String,
@@ -282,3 +298,4 @@ fun SortOption(
         }
     }
 }
+
