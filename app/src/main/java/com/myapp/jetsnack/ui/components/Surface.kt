@@ -21,8 +21,16 @@ import com.myapp.jetsnack.ui.theme.JetsnackTheme
 import kotlin.math.ln
 
 /**
- * An alternative to [androidx.compose.material3.Surface] utilizing
- * [com.myapp.jetsnack.ui.theme.JetsnackColors]
+ * Custom surface container replacing standard Material Surface while integrating custom theme color tokens,
+ * automatic dark-mode elevation overlays, clipping, borders, and drop shadows.
+ *
+ * @param modifier Optional [Modifier] for adjusting the surface layout.
+ * @param shape Corner clip shape for the surface.
+ * @param color Surface background color (defaults to uiBackground).
+ * @param contentColor Default text and icon color provided via [LocalContentColor].
+ * @param border Optional outline border stroke.
+ * @param elevation Shadow depth elevation in Dp.
+ * @param content Composable child layout content.
  */
 @Composable
 fun JetsnackSurface(
@@ -49,6 +57,9 @@ fun JetsnackSurface(
     }
 }
 
+/**
+ * Calculates surface background color adjusted for elevation lighting overlays.
+ */
 @Composable
 private fun getBackgroundColorForElevation(color: Color, elevation: Dp): Color {
     return if (elevation > 0.dp) {
@@ -59,8 +70,7 @@ private fun getBackgroundColorForElevation(color: Color, elevation: Dp): Color {
 }
 
 /**
- * Applies a [Color.White] overlay to this color based on the [elevation]. This increases visibility
- * of elevation for surfaces in a dark theme.
+ * Applies a [Color.White] overlay to this color based on [elevation] to enhance visibility in dark mode.
  */
 private fun Color.withElevation(elevation: Dp): Color {
     val foreground = calculateForeground(elevation)
@@ -68,10 +78,10 @@ private fun Color.withElevation(elevation: Dp): Color {
 }
 
 /**
- * @return the alpha-modified [Color.White] to overlay on top of the surface color to produce
- * the resultant color.
+ * Computes logarithmic alpha factor for the translucent white elevation overlay mask.
  */
 private fun calculateForeground(elevation: Dp): Color {
     val alpha = ((4.5f * ln(elevation.value + 1)) + 2f) / 100f
     return Color.White.copy(alpha = alpha)
 }
+
