@@ -66,9 +66,19 @@ import com.myapp.jetsnack.ui.theme.JetsnackTheme
 private val HighlightCardWidth = 170.dp
 private val HighlightCardPadding = 16.dp
 
+/** Helper extension computing card total width with padding in screen pixels. */
 private val Density.cardWidthWithPaddingPx
     get() = (HighlightCardWidth + HighlightCardPadding).toPx()
 
+/**
+ * Section container composable displaying a snack collection title header and row of items.
+ *
+ * @param snackCollection The [SnackCollection] item list data model.
+ * @param onSnackClick Callback invoked when a snack item card is tapped.
+ * @param modifier Optional [Modifier] for row container layout.
+ * @param index Row position index in feed list, used to alternate background gradient colors.
+ * @param highlight Enables featured highlight card layout when collection type is [CollectionType.Highlight].
+ */
 @Composable
 fun SnackCollection(
     snackCollection: SnackCollection,
@@ -113,6 +123,9 @@ fun SnackCollection(
     }
 }
 
+/**
+ * Horizontal row rendering featured highlight snack cards with dynamic scroll parallax background gradient offsets.
+ */
 @Composable
 private fun HighlightedSnacks(
     snackCollectionId: Long,
@@ -124,11 +137,13 @@ private fun HighlightedSnacks(
     val rowState = rememberLazyListState()
     val cardWidthWithPaddingPx = with(LocalDensity.current) { cardWidthWithPaddingPx }
 
+    // Lambda calculating current scroll offset in pixels for background gradient parallax effect
     val scrollProvider = {
         val offsetFromStart = cardWidthWithPaddingPx * rowState.firstVisibleItemIndex
         offsetFromStart + rowState.firstVisibleItemScrollOffset
     }
 
+    // Alternate gradient color ramp based on row index
     val gradient = when ((index / 2) % 2) {
         0 -> JetsnackTheme.colors.gradient6_1
         else -> JetsnackTheme.colors.gradient6_2
@@ -153,6 +168,9 @@ private fun HighlightedSnacks(
     }
 }
 
+/**
+ * Horizontal row rendering standard small snack items.
+ */
 @Composable
 private fun Snacks(
     snackCollectionId: Long,
@@ -170,6 +188,14 @@ private fun Snacks(
     }
 }
 
+/**
+ * Standard small snack item card component with shared element transition bindings.
+ *
+ * @param snack Target [Snack] data.
+ * @param snackCollectionId Parent collection ID for shared transition key origin.
+ * @param onSnackClick Click event callback.
+ * @param modifier Optional [Modifier] for layout adjustments.
+ */
 @Composable
 fun SnackItem(
     snack: Snack,
@@ -242,6 +268,9 @@ fun SnackItem(
     }
 }
 
+/**
+ * Featured hero snack card component with dynamic gradient background shift and shared element bounds.
+ */
 @Composable
 private fun HighlightSnackItem(
     snackCollectionId: Long,
@@ -258,6 +287,7 @@ private fun HighlightSnackItem(
         ?: throw IllegalStateException("No Scope found")
 
     with(sharedTransitionScope) {
+        // Animate card corner radius during navigation transitions
         val roundedCornerAnimation by animatedVisibilityScope.transition
             .animateDp(label = "rounded corner") { enterExit: EnterExitState ->
                 when (enterExit) {
@@ -315,6 +345,7 @@ private fun HighlightSnackItem(
                         .height(160.dp)
                         .fillMaxWidth(),
                 ) {
+                    // Parallax gradient top banner background
                     Box(
                         modifier = Modifier
                             .sharedBounds(
@@ -419,6 +450,14 @@ private fun HighlightSnackItem(
     }
 }
 
+/**
+ * Circular image thumbnail component loading network images via Coil with fallback icons and loading indicators.
+ *
+ * @param imageUrl HTTP URL string of the target image.
+ * @param contentDescription Accessibility description string for screen readers.
+ * @param modifier Optional [Modifier] for image layout.
+ * @param elevation Surface shadow elevation depth.
+ */
 @Composable
 fun SnackImage(
     imageUrl: String,
@@ -455,3 +494,4 @@ fun SnackImage(
         )
     }
 }
+
