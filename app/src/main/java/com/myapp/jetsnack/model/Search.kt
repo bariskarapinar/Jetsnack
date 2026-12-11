@@ -6,25 +6,56 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 /**
- * A fake repo for searching.
+ * Mock repository managing search categories, query suggestions, and simulated async search requests.
  */
 object SearchRepo {
+    /** Returns available search category collections. */
     fun getCategories(): List<SearchCategoryCollection> = searchCategoryCollections
+    
+    /** Returns static list of recent and popular search suggestions. */
     fun getSuggestions(): List<SearchSuggestionGroup> = searchSuggestions
+    
+    /**
+     * Performs a search query against available snacks asynchronously with simulated network delay.
+     *
+     * @param query Search query string entered by the user.
+     * @return List of matching [Snack] items.
+     */
     suspend fun search(query: String): List<Snack> = withContext(Dispatchers.Default) {
-        delay(200L) // simulate an I/O delay
+        delay(200L) // Simulate network/database latency
         snacks.filter { it.name.contains(query, ignoreCase = true) }
     }
 }
 
+/**
+ * Group of search categories under a single collection header.
+ *
+ * @property id Unique collection ID.
+ * @property name Group header title (e.g., "Categories", "Lifestyles").
+ * @property categories List of [SearchCategory] items within this collection.
+ */
 @Immutable
 data class SearchCategoryCollection(val id: Long, val name: String, val categories: List<SearchCategory>)
 
+/**
+ * Visual category tile model used in search screen explore grids.
+ *
+ * @property name Category title.
+ * @property imageUrl Image background URL string.
+ */
 @Immutable
 data class SearchCategory(val name: String, val imageUrl: String)
 
+/**
+ * Group of search suggestions presented in lists.
+ *
+ * @property id Group identifier.
+ * @property name Header label for the suggestion group (e.g., "Recent searches").
+ * @property suggestions List of suggestion text strings.
+ */
 @Immutable
 data class SearchSuggestionGroup(val id: Long, val name: String, val suggestions: List<String>)
+
 
 /**
  * Static data
