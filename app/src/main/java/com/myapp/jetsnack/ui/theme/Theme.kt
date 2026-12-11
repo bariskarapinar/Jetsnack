@@ -9,6 +9,7 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
+/** Pre-configured color palette for light theme mode. */
 private val LightColorPalette = JetsnackColors(
     brand = Shadow5,
     brandSecondary = Ocean3,
@@ -34,6 +35,7 @@ private val LightColorPalette = JetsnackColors(
     isDark = false,
 )
 
+/** Pre-configured color palette for dark theme mode. */
 private val DarkColorPalette = JetsnackColors(
     brand = Shadow1,
     brandSecondary = Ocean2,
@@ -61,6 +63,14 @@ private val DarkColorPalette = JetsnackColors(
     isDark = true,
 )
 
+/**
+ * Main theme composable wrapping all Jetsnack UI elements.
+ *
+ * Configures [JetsnackColors], custom Material typography, and shapes composition locals.
+ *
+ * @param darkTheme Whether to apply dark theme styling (defaults to system settings).
+ * @param content Composable child content to render.
+ */
 @Composable
 fun JetsnackTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     val colors = if (darkTheme) DarkColorPalette else LightColorPalette
@@ -75,14 +85,18 @@ fun JetsnackTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composab
     }
 }
 
+/**
+ * Accessor object for querying current [JetsnackColors] anywhere within a theme composition context.
+ */
 object JetsnackTheme {
+    /** Retrieves current composition local [JetsnackColors]. */
     val colors: JetsnackColors
         @Composable
         get() = LocalJetsnackColors.current
 }
 
 /**
- * Jetsnack custom Color Palette
+ * Jetsnack custom Color Palette design tokens, including semantic text/icon colors and gradient lists.
  */
 @Immutable
 data class JetsnackColors(
@@ -116,6 +130,12 @@ data class JetsnackColors(
     val isDark: Boolean,
 )
 
+/**
+ * Binds custom [JetsnackColors] palette to [LocalJetsnackColors] composition local.
+ *
+ * @param colors Target [JetsnackColors] configuration.
+ * @param content Target composable UI hierarchy.
+ */
 @Composable
 fun ProvideJetsnackColors(colors: JetsnackColors, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalJetsnackColors provides colors, content = content)
@@ -128,6 +148,10 @@ private val LocalJetsnackColors = staticCompositionLocalOf<JetsnackColors> {
 /**
  * A Material [ColorScheme] implementation which sets all colors to [debugColor] to discourage usage of
  * [MaterialTheme.colorScheme] in preference to [JetsnackTheme.colors].
+ *
+ * @param darkTheme Whether dark theme is enabled.
+ * @param debugColor Placeholder fallback color (defaults to Magenta).
+ * @return Standard Material3 [ColorScheme] initialized with debug colors.
  */
 fun debugColors(darkTheme: Boolean, debugColor: Color = Color.Magenta) = ColorScheme(
     primary = debugColor,
@@ -179,3 +203,4 @@ fun debugColors(darkTheme: Boolean, debugColor: Color = Color.Magenta) = ColorSc
     onTertiaryFixed = debugColor,
     onTertiaryFixedVariant = debugColor,
 )
+
