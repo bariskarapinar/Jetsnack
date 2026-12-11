@@ -2,6 +2,16 @@ package com.myapp.jetsnack.model
 
 import androidx.compose.runtime.Immutable
 
+/**
+ * Immutable data model representing an individual snack item.
+ *
+ * @property id Unique identifier of the snack.
+ * @property name Display title or name of the snack.
+ * @property imageUrl Web URL string for fetching the snack's image asset.
+ * @property price Price in cents (e.g. 299 represents $2.99).
+ * @property tagline Short descriptive subtitle/tagline for UI displays.
+ * @property tags Optional set of category or property tags (e.g., "Sweet", "Gluten-Free").
+ */
 @Immutable
 data class Snack(
     val id: Long,
@@ -13,10 +23,10 @@ data class Snack(
 )
 
 /**
- * Static data
+ * Static mock list of available snacks used throughout the app feeds, search, and details.
  */
-
 val snacks = listOf(
+
     Snack(
         id = 1L,
         name = "Cupcake",
