@@ -18,6 +18,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Interactive quantity increment/decrement selector composable component.
+ *
+ * Provides animated count transitions using [Crossfade] and gradient-tinted plus/minus icon buttons.
+ *
+ * @param count Current integer item quantity count value.
+ * @param decreaseItemCount Callback triggered when the minus icon button is tapped.
+ * @param increaseItemCount Callback triggered when the plus icon button is tapped.
+ * @param modifier Optional [Modifier] for layout adjustments.
+ */
 @Composable
 fun QuantitySelector(
     count: Int,
@@ -26,6 +36,7 @@ fun QuantitySelector(
     modifier: Modifier = Modifier
 ) {
     Row(modifier = modifier) {
+        // "Qty" label text
         Text(
             text = "Qty",
             style = MaterialTheme.typography.titleMedium,
@@ -35,12 +46,16 @@ fun QuantitySelector(
                 .padding(end = 18.dp)
                 .align(Alignment.CenterVertically),
         )
+        
+        // Minus / decrease quantity button
         JetsnackGradientTintedIconButton(
             imageVector = Icons.Default.Remove,
             onClick = decreaseItemCount,
             contentDescription = "Decrease",
             modifier = Modifier.align(Alignment.CenterVertically),
         )
+        
+        // Smooth crossfade animation for updating the numerical count text
         Crossfade(
             targetState = count,
             modifier = Modifier
@@ -55,6 +70,8 @@ fun QuantitySelector(
                 modifier = Modifier.widthIn(min = 24.dp),
             )
         }
+        
+        // Plus / increase quantity button
         JetsnackGradientTintedIconButton(
             imageVector = Icons.Default.Add,
             onClick = increaseItemCount,
@@ -63,3 +80,4 @@ fun QuantitySelector(
         )
     }
 }
+
