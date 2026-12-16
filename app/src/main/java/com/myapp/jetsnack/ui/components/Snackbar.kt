@@ -10,8 +10,15 @@ import androidx.compose.ui.graphics.Shape
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
 /**
- * An alternative to [androidx.compose.material3.Snackbar] utilizing
- * [com.myapp.jetsnack.ui.theme.JetsnackColors]
+ * Branded snackbar component wrapper applying custom theme colors and typography styling.
+ *
+ * @param snackbarData Data payload containing message text and action callbacks.
+ * @param modifier Optional [Modifier] for layout positioning.
+ * @param actionOnNewLine Whether to place action button on a separate line below the text message.
+ * @param shape Corner clip shape of the snackbar surface.
+ * @param backgroundColor Container background color.
+ * @param contentColor Text message color.
+ * @param actionColor Action button text color.
  */
 @Composable
 fun JetsnackSnackbar(
@@ -33,3 +40,4 @@ fun JetsnackSnackbar(
         actionColor = actionColor,
     )
 }
+
