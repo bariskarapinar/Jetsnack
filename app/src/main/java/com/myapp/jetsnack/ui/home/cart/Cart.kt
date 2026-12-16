@@ -67,6 +67,13 @@ import com.myapp.jetsnack.ui.theme.JetsnackTheme
 import com.myapp.jetsnack.ui.utils.formatPrice
 import kotlin.math.roundToInt
 
+/**
+ * Main shopping cart screen entry point observing state from [CartViewModel].
+ *
+ * @param onSnackClick Navigation callback triggered when a snack item image or title is selected.
+ * @param modifier Optional layout modifier.
+ * @param viewModel State management ViewModel instance (provided via factory).
+ */
 @Composable
 fun Cart(
     onSnackClick: (Long, String) -> Unit,
@@ -87,6 +94,9 @@ fun Cart(
     )
 }
 
+/**
+ * Stateless shopping cart screen container displaying cart content, top destination bar, and bottom checkout bar.
+ */
 @Composable
 fun Cart(
     orderLines: List<OrderLine>,
@@ -118,6 +128,9 @@ fun Cart(
     }
 }
 
+/**
+ * Lazy column rendering cart item order lines, order subtotal summary, and recommendations inspired by cart.
+ */
 @Composable
 private fun CartContent(
     orderLines: List<OrderLine>,
@@ -198,6 +211,7 @@ private fun CartContent(
     }
 }
 
+/** Red background indicator animated during swipe-to-dismiss deletion gesture. */
 @Composable
 private fun SwipeDismissItemBackground(progress: Float) {
     Column(
@@ -265,6 +279,7 @@ private fun SwipeDismissItemBackground(progress: Float) {
     }
 }
 
+/** Individual cart item row layout with thumbnail, title, remove button, price, and quantity selector. */
 @Composable
 fun CartItem(
     orderLine: OrderLine,
@@ -349,6 +364,7 @@ fun CartItem(
     }
 }
 
+/** Cost calculation breakdown item displaying subtotal, shipping costs, and final total. */
 @Composable
 fun SummaryItem(subtotal: Long, shippingCosts: Long, modifier: Modifier = Modifier) {
     Column(modifier) {
@@ -415,6 +431,7 @@ fun SummaryItem(subtotal: Long, shippingCosts: Long, modifier: Modifier = Modifi
     }
 }
 
+/** Fixed bottom checkout bar container displaying the checkout action button. */
 @Composable
 private fun CheckoutBar(
     onCheckoutClick: () -> Unit,
@@ -445,3 +462,4 @@ private fun CheckoutBar(
         }
     }
 }
+
