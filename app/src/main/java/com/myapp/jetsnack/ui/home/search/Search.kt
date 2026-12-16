@@ -47,6 +47,16 @@ import com.myapp.jetsnack.ui.components.JetsnackDivider
 import com.myapp.jetsnack.ui.components.JetsnackSurface
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Top-level Search screen composable for searching snack products by query.
+ *
+ * Manages query state, focus, asynchronous search execution, and renders active screen state
+ * ([SearchDisplay.Categories], [SearchDisplay.Suggestions], [SearchDisplay.Results], or [SearchDisplay.NoResults]).
+ *
+ * @param onSnackClick Callback triggered when user taps a snack search result item.
+ * @param modifier Optional layout modifier.
+ * @param state Managed state holder instance created by [rememberSearchState].
+ */
 @Composable
 fun Search(
     onSnackClick: (Long, String) -> Unit,
@@ -66,6 +76,7 @@ fun Search(
             )
             JetsnackDivider()
 
+            // Execute search query asynchronously whenever search input text changes
             LaunchedEffect(state.query.text) {
                 state.searching = true
                 state.searchResults = SearchRepo.search(state.query.text)
@@ -91,10 +102,22 @@ fun Search(
     }
 }
 
+/** Enum defining distinct display modes for the search view. */
 enum class SearchDisplay {
-    Categories, Suggestions, Results, NoResults,
+    /** Show explore category tiles when search box is unfocused and empty. */
+    Categories,
+    
+    /** Show search query suggestions when search input is focused but empty. */
+    Suggestions,
+    
+    /** Show matching snack item search results. */
+    Results,
+    
+    /** Show fallback view when no search matches were found. */
+    NoResults,
 }
 
+/** Creates and remembers a [SearchState] instance. */
 @Composable
 private fun rememberSearchState(
     query: TextFieldValue = TextFieldValue(""),
@@ -118,6 +141,7 @@ private fun rememberSearchState(
     }
 }
 
+/** Stable state holder class encapsulating query inputs, focus states, and search results. */
 @Stable
 class SearchState(
     query: TextFieldValue,
@@ -136,6 +160,7 @@ class SearchState(
     var filters by mutableStateOf(filters)
     var searchResults by mutableStateOf(searchResults)
 
+    /** Computes active [SearchDisplay] based on query text length and focus state. */
     val searchDisplay: SearchDisplay
         get() = when {
             !focused && query.text.isEmpty() -> SearchDisplay.Categories
@@ -145,6 +170,7 @@ class SearchState(
         }
 }
 
+/** Search input bar composable containing back navigation button, text field, hint text, and loading progress spinner. */
 @Composable
 private fun SearchBar(
     query: TextFieldValue,
@@ -210,6 +236,7 @@ private fun SearchBar(
 
 private val IconSize = 48.dp
 
+/** Placeholder search hint text composable shown when query field is empty. */
 @Composable
 private fun SearchHint() {
     Row(
@@ -230,3 +257,4 @@ private fun SearchHint() {
         )
     }
 }
+
