@@ -37,11 +37,20 @@ import com.myapp.jetsnack.ui.snackdetail.nonSpatialExpressiveSpring
 import com.myapp.jetsnack.ui.snackdetail.spatialExpressiveSpring
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Root Comcomposable function for the Jetsnack application.
+ *
+ * Configures top-level theme settings, state persistence, shared element transitions,
+ * and top-level navigation routes between the main container and snack details.
+ */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun JetsnackApp() {
+    // Apply application custom Material theme styling
     JetsnackTheme {
         val jetsnackNavController = rememberJetsnackNavController()
+        
+        // Provide continuous shared element transitions across screen destinations
         SharedTransitionLayout {
             CompositionLocalProvider(
                 LocalSharedTransitionScope provides this,
@@ -50,6 +59,7 @@ fun JetsnackApp() {
                     navController = jetsnackNavController.navController,
                     startDestination = MainDestinations.HOME_ROUTE,
                 ) {
+                    // Main home screen graph destination
                     composableWithCompositionLocal(
                         route = MainDestinations.HOME_ROUTE,
                     ) { backStackEntry ->
@@ -57,6 +67,8 @@ fun JetsnackApp() {
                             onSnackSelected = jetsnackNavController::navigateToSnackDetail,
                         )
                     }
+                    
+                    // Snack detail screen destination with snackId path parameter & origin query parameter
                     composableWithCompositionLocal(
                         "${MainDestinations.SNACK_DETAIL_ROUTE}/" +
                             "{${MainDestinations.SNACK_ID_KEY}}" +
@@ -69,7 +81,7 @@ fun JetsnackApp() {
                         val snackId = arguments.getLong(MainDestinations.SNACK_ID_KEY)
                         val origin = arguments.getString(MainDestinations.ORIGIN) ?: ""
                         SnackDetail(
-                            snackId,
+                            snackId = snackId,
                             origin = origin,
                             upPress = jetsnackNavController::upPress,
                         )
@@ -80,6 +92,13 @@ fun JetsnackApp() {
     }
 }
 
+/**
+ * Main application layout container holding the nested bottom navigation bar,
+ * nested navigation routes (Feed, Search, Cart, Profile), and snackbar host.
+ *
+ * @param modifier Optional [Modifier] for adjusting the container layout.
+ * @param onSnackSelected Lambda triggered when a snack item is tapped to navigate to details.
+ */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun MainContainer(
@@ -91,6 +110,7 @@ fun MainContainer(
     val navBackStackEntry by nestedNavController.navController.currentBackStackEntryAsState()
     val currentRoute = navBackStackEntry?.destination?.route
 
+    // Resolve CompositionLocal providers for animated shared elements
     val sharedTransitionScope = LocalSharedTransitionScope.current
         ?: throw IllegalStateException("No SharedElementScope found")
     val animatedVisibilityScope = LocalNavAnimatedVisibilityScope.current
@@ -132,6 +152,7 @@ fun MainContainer(
         },
         snackBarHostState = jetsnackScaffoldState.snackBarHostState,
     ) { padding ->
+        // Nested navigation graph containing bottom bar tab routes
         NavHost(
             navController = nestedNavController.navController,
             startDestination = HomeSections.FEED.route,
@@ -146,7 +167,14 @@ fun MainContainer(
     }
 }
 
+/**
+ * CompositionLocal providing access to current [AnimatedVisibilityScope] for navigation transitions.
+ */
 val LocalNavAnimatedVisibilityScope = compositionLocalOf<AnimatedVisibilityScope?> { null }
 
+/**
+ * CompositionLocal providing access to current [SharedTransitionScope] for shared element animations.
+ */
 @OptIn(ExperimentalSharedTransitionApi::class)
 val LocalSharedTransitionScope = compositionLocalOf<SharedTransitionScope?> { null }
+
