@@ -31,6 +31,12 @@ import com.myapp.jetsnack.ui.components.VerticalGrid
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 import kotlin.math.max
 
+/**
+ * Renders vertical list of search category collections (e.g. Categories, Lifestyles).
+ *
+ * @param categories List of [SearchCategoryCollection] data models to display.
+ * @param onCategoryClick Callback triggered when user clicks a category tile.
+ */
 @Composable
 fun SearchCategories(
     categories: List<SearchCategoryCollection>,
@@ -44,6 +50,7 @@ fun SearchCategories(
     Spacer(Modifier.height(8.dp))
 }
 
+/** Section layout displaying collection header title and a 2-column grid of [SearchCategory] cards. */
 @Composable
 private fun SearchCategoryCollection(
     collection: SearchCategoryCollection,
@@ -83,6 +90,7 @@ private val MinImageSize = 134.dp
 private val CategoryShape = RoundedCornerShape(10.dp)
 private const val CategoryTextProportion = 0.55f
 
+/** Custom layout measuring category text title on the left and overlapping snack image thumbnail on the right. */
 @Composable
 private fun SearchCategory(
     category: SearchCategory,
@@ -133,3 +141,4 @@ private fun SearchCategory(
         }
     }
 }
+
