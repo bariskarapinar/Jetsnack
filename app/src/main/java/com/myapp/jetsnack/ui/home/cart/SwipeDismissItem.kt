@@ -13,7 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * Holds the Swipe to dismiss composable, its animation and the current state
+ * Swipe-to-dismiss item container composable wrapping Material 3 [SwipeToDismissBox] with vertical expansion/shrink animations.
+ *
+ * @param modifier Optional layout modifier.
+ * @param enter Enter animation transition spec.
+ * @param exit Exit animation transition spec when item is dismissed.
+ * @param background Background composable content revealing drag progress fraction.
+ * @param content Foreground item content receiving dismissal status parameter.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -45,3 +51,4 @@ fun SwipeDismissItem(
         )
     }
 }
+
