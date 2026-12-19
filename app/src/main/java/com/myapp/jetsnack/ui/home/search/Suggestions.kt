@@ -17,6 +17,12 @@ import androidx.compose.ui.unit.dp
 import com.myapp.jetsnack.model.SearchSuggestionGroup
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 
+/**
+ * Screen section displaying search term suggestion lists (e.g. Recent searches, Popular searches).
+ *
+ * @param suggestions List of [SearchSuggestionGroup] data models.
+ * @param onSuggestionSelect Callback invoked when selecting a suggestion string.
+ */
 @Composable
 fun SearchSuggestions(
     suggestions: List<SearchSuggestionGroup>,
@@ -29,6 +35,7 @@ fun SearchSuggestions(
     }
 }
 
+/** Group section header and suggestion items list wrapper. */
 @Composable
 private fun SuggestionGroupItem(
     group: SearchSuggestionGroup,
@@ -48,6 +55,7 @@ private fun SuggestionGroupItem(
     }
 }
 
+/** Clickable text row representing an individual search query suggestion option. */
 @Composable
 private fun SuggestionItemContent(
     suggestion: String,
@@ -68,3 +76,4 @@ private fun SuggestionItemContent(
         )
     }
 }
+
