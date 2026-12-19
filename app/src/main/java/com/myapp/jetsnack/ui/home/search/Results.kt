@@ -22,6 +22,12 @@ import com.myapp.jetsnack.ui.components.SnackImage
 import com.myapp.jetsnack.ui.theme.JetsnackTheme
 import com.myapp.jetsnack.ui.utils.formatPrice
 
+/**
+ * Screen section displaying search result items list matching the active search query.
+ *
+ * @param results List of matching [Snack] items found.
+ * @param onSnackClick Callback triggered when user clicks a search result entry.
+ */
 @Composable
 fun SearchResults(
     results: List<Snack>,
@@ -44,6 +50,7 @@ fun SearchResults(
     }
 }
 
+/** Individual search result list item with thumbnail image, title, tagline subtitle, and price formatting. */
 @Composable
 private fun SearchResultItem(
     snack: Snack,
@@ -91,6 +98,7 @@ private fun SearchResultItem(
     }
 }
 
+/** Fallback screen composable displayed when a search query yields no matching snacks. */
 @Composable
 fun NoResults(query: String) {
     Column(
@@ -112,3 +120,4 @@ fun NoResults(query: String) {
         )
     }
 }
+
