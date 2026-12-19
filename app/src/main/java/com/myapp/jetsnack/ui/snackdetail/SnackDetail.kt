@@ -80,6 +80,16 @@ private val MaxImageSize = 240.dp
 private val MinImageSize = 40.dp
 private val HzPadding = 24.dp
 
+/**
+ * Screen composable presenting detailed information for a specific snack item.
+ *
+ * Coordinates shared element transitions for title, tagline, bounds, and thumbnail image,
+ * collapsing header behavior on vertical scroll, related items list, and bottom add-to-cart bar.
+ *
+ * @param snackId Unique identifier of target snack.
+ * @param origin Context origin string tag identifying the source list item clicked.
+ * @param upPress Action callback to pop back stack destination.
+ */
 @Composable
 fun SnackDetail(
     snackId: Long,
@@ -92,7 +102,7 @@ fun SnackDetail(
     Box(Modifier.fillMaxSize()) {
         val scroll = rememberScrollState(0)
         Header()
-        Body(related, scroll, onSnackClick = { id, origin -> /* This would recursively navigate, but for now we can just stay or navigate to new id if the NavHost allows */ })
+        Body(related, scroll, onSnackClick = { id, origin -> /* Stay or navigate */ })
         Title(snack, origin, scroll.value)
         Image(snack.imageUrl, origin, snack.id, scroll.value)
         Up(upPress)
@@ -103,6 +113,7 @@ fun SnackDetail(
     }
 }
 
+/** Tornado gradient top header background banner. */
 @Composable
 private fun Header() {
     Spacer(
@@ -113,6 +124,7 @@ private fun Header() {
     )
 }
 
+/** Circular back arrow button overlay positioned at top-left. */
 @Composable
 private fun Up(upPress: () -> Unit) {
     IconButton(
@@ -134,6 +146,7 @@ private fun Up(upPress: () -> Unit) {
     }
 }
 
+/** Scrollable detail content body containing text descriptions and related snack collections. */
 @Composable
 private fun Body(
     related: List<com.myapp.jetsnack.model.SnackCollection>,
@@ -186,6 +199,7 @@ private fun Body(
     }
 }
 
+/** Snack title, tagline, and price label layout translating with scroll offset fraction and shared bounds. */
 @Composable
 private fun Title(snack: Snack, origin: String, scroll: Int) {
     val maxOffset = with(LocalDensity.current) { GradientScroll.toPx() }
@@ -259,6 +273,7 @@ private fun Title(snack: Snack, origin: String, scroll: Int) {
     }
 }
 
+/** Snack image layout wrapper applying collapsing layout transformations based on scroll position. */
 @Composable
 private fun Image(
     imageUrl: String,
@@ -300,6 +315,7 @@ private fun Image(
     }
 }
 
+/** Custom layout shrinking snack image size and shifting alignment from center-expanded to top-right-collapsed. */
 @Composable
 private fun CollapsingImageLayout(
     collapseFraction: Float,
@@ -329,6 +345,7 @@ private fun CollapsingImageLayout(
     }
 }
 
+/** Sticky bottom action bar containing quantity selector and "ADD TO CART" button. */
 @Composable
 private fun CartBottomBar(snack: Snack, modifier: Modifier = Modifier) {
     var count by remember { mutableIntStateOf(1) }
@@ -367,3 +384,4 @@ private fun CartBottomBar(snack: Snack, modifier: Modifier = Modifier) {
 private fun Modifier.graphicsLayer(translationY: Float): Modifier = graphicsLayer {
     this.translationY = translationY
 }
+
